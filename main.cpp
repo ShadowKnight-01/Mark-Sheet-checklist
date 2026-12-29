@@ -20,6 +20,90 @@
 // *********************************************************
 
 #include <iostream>
+#include <fstream>   // to input file and output file
 #include <string>
-#include <iomanip>
+// #include <iomanip>
+#include <vector>
+// #include <variant>
 using namespace std;
+
+using namespace std; // to use cout
+
+//const int collumn=10;
+
+/*void farhan
+  void fahim
+  void wazien*/
+
+int main() {
+    ifstream datain;
+    ofstream dataout;
+    string command, outfile, infile;
+    int comtyp;       //switch case does not support string
+
+    //vector<string> collumnName;
+    //vector<string> collumnTyp;
+
+
+
+    datain.open("C:\\markbooks\\fileInput.ms");
+
+    if (command.find("CREATE FILE") != string::npos){              // npos mean there are no command such as CREATE FILE
+        cout<<">"<<command<<endl;
+        outfile = command.substr(11);                      //make the file output name
+        comtyp=1;                                           // to use it later on switch case
+    }
+    else if (command.find("MARKBOOKS") != string::npos){           // npos mean there are no command such as MARKBOOKS
+        cout<<">"<<command<<endl;
+        cout<<"C:\\markbooks\\fileInput.ms";
+        infile = command.substr(11);                       //make the file output name
+        comtyp=2;
+    }
+    else if (command.find("CREATE MARKSHEET") != string::npos){    // npos mean there are no command such as CREATE MARKSHEET
+        cout<<">"<<command<<endl;
+        //while (getline(command, row) !="MARKSHEETS")
+        comtyp=3;
+    }
+    else if (command.find("MARKSHEETS") != string::npos){          // npos mean there are no command such as MARKSHEETS
+        cout<<">"<<command<<endl;
+        comtyp=4;
+    }
+    else if (command.find("INSERT INTO ") != string::npos){        // npos mean there are no command such as INSERT INTO
+        cout<<">"<<command<<endl;
+        comtyp=5;
+    }
+    else if (command.find("PRINT") != npos){               // npos mean there are no command such as PRINT
+        cout<<">"<<command<<endl;
+        comtyp=6;
+    }
+
+
+
+    switch(comtyp){
+        case 1:
+            break;
+        case 2:
+            break;
+        case 3:
+
+            /*while (command.find("MARKSHEETS") != npos){
+
+            }*/
+            break;
+        case 4:
+            break;
+        case 5:
+            break;
+        case 6:
+            break;
+
+    }
+
+    dataout.open(outfile);
+
+    //switch
+    //getline(datain, command);
+    //fahim();
+
+}
+
